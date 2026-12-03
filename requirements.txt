@@ -1,82 +1,14 @@
-# ---------------------------------------------------------------------------
-# DuoAlign - Python dependencies
-# ---------------------------------------------------------------------------
-# Target: Linux x86_64 server, Python 3.8 (the interpreter recorded in the
-# shipped notebooks is 3.8.15).
-#
-# Install:
-#     python3.8 -m venv .venv
-#     . .venv/bin/activate
-#     python -m pip install -U pip setuptools wheel
-#     python -m pip install -r requirements.txt
-#
-# Sanity check:
-#     python -c "import torch, scanpy; print(torch.__version__, torch.cuda.is_available())"
-#
-# Every pin below has a cp38 Linux wheel on PyPI, so the compiled packages
-# (numpy, scipy, h5py, numba, scikit-misc, torch) install without a C/C++
-# toolchain. anndata / umap-learn / pynndescent / seaborn are pure Python.
-# Only the direct dependencies are pinned; pip resolves the rest.
-#
-# GPU: the PyPI torch wheel for Linux already bundles the CUDA 12.1 runtime and
-# pulls the matching nvidia-* packages, so it also works on a plain CPU host
-# (the code falls back to CPU when torch.cuda.is_available() is False).
-# For a different build, install torch from the PyTorch index instead:
-#     CPU only : pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
-#     CUDA 11.8: pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu118
-#
-# NOTE ON PYTHON VERSION: 3.8 is what the paper / notebooks used. torch 2.4.1
-# is the last release that ships cp38 wheels (2.5+ needs Python >= 3.9), and
-# numpy 1.24 / pandas 2.0 / scipy 1.10 are the last lines supporting 3.8.
-# On Python 3.9-3.11 you can relax those four pins.
-# ---------------------------------------------------------------------------
-
-# --- core scientific stack ------------------------------------------------
 numpy==1.24.4
 pandas==2.0.3
 scipy==1.10.1
 scikit-learn==1.3.2
-# numba 0.58 requires numpy < 1.26, which keeps the numpy pin above in place
 numba==0.58.1
-# .h5ad I/O
 h5py==3.11.0
-
-# --- single-cell / spatial omics -----------------------------------------
 anndata==0.9.2
-# pinned by the project README
 scanpy==1.9.3
-# required by scanpy HVG flavor='seurat_v3', used by every run script
 scikit-misc==0.2.0
-# UMAP embedding / UMAP figure
 umap-learn==0.5.6
-# dependency of umap-learn; pinned so pip does not resolve a newer release
-# that drops Python 3.8
 pynndescent==0.5.13
-
-# --- plotting -------------------------------------------------------------
 matplotlib==3.7.5
-# split violin plot of the cross-modal attention
 seaborn==0.13.2
-
-# --- deep learning --------------------------------------------------------
-# last release with cp38 wheels; CUDA 12.1 build on Linux, CPU fallback included
 torch==2.4.1
-
-# ---------------------------------------------------------------------------
-# OPTIONAL - not needed for the default KMeans pipeline. Uncomment as required.
-# ---------------------------------------------------------------------------
-#
-# Run the notebooks on the server (nbconvert / JupyterLab):
-# ipykernel==6.29.5
-# nbconvert==7.16.6
-# jupyterlab==4.3.8
-#
-# R-based clustering: DuoAlign/utils.py::mclust_R (needs R + the mclust package):
-# rpy2==3.5.16
-#
-# leiden / louvain branches of DuoAlign/utils.py::clustering():
-# python-igraph==0.11.5
-# leidenalg==0.10.2
-#
-# Faster .h5ad I/O (anndata optional backend):
-# zarr==2.18.7
