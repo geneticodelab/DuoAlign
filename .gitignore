@@ -20,5 +20,6 @@ env/
 outputs/
 checkpoints/
 runs/
+results/
 *.pth
 *.ckpt
